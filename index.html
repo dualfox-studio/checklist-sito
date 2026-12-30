@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Che voto ha il tuo sito? | Dualfox Studio</title>
+<meta name="description" content="10 domande, sì o no. In 2 minuti scopri il voto del tuo sito e cosa sistemare.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Che voto ha il tuo sito?">
+<meta property="og:description" content="10 domande, sì o no. In 2 minuti scopri il voto del tuo sito e cosa sistemare.">
+<meta property="og:url" content="https://dualfox-studio.github.io/checklist-sito/">
+<meta property="og:image" content="https://dualfox-studio.github.io/checklist-sito/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --nero: #000; --bianco: #fff;
+    --titoli: "Century Gothic", CenturyGothic, Futura, "Trebuchet MS", sans-serif;
+    --testi: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { background: var(--bianco); color: var(--nero); font: 400 16px/24px var(--testi); }
+  h1, h2, h3 { font-family: var(--titoli); font-weight: 700; text-wrap: balance; }
+  h1 { font-size: 32px; line-height: 39px; }
+  h2 { font-size: 22px; line-height: 28px; }
+  h1:focus, h2:focus { outline: none; }
+  [hidden] { display: none !important; }
+  .colonna { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 20px; }
+  .nero { background: var(--nero); color: var(--bianco); }
+
+  /* Copertina */
+  .schermo-pieno { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; text-align: center; padding: 32px 0; }
+  .logo-v { display: block; width: 180px; height: auto; margin: 0 auto 36px; }
+  .schermo-pieno p { margin-top: 12px; }
+  .schermo-pieno .btn { margin-top: 24px; }
+  .nota { font-size: 14px; line-height: 21px; }
+
+  /* Testata */
+  header { position: sticky; top: 0; z-index: 1; padding: 10px 0; }
+  .testata { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo-o { display: block; width: 228px; max-width: 68vw; height: auto; }
+  .passo { font-size: 14px; white-space: nowrap; }
+
+  /* Domande */
+  .guida { padding-top: 20px; }
+  fieldset { border: 0; border-bottom: 1px solid var(--nero); padding: 16px 0 12px; min-width: 0; scroll-margin-top: 100px; }
+  legend { float: left; width: 100%; font-weight: 700; line-height: 22px; }
+  legend + * { clear: both; }
+  .aiuto { font-size: 14px; line-height: 20px; padding-top: 2px; }
+  .risposte { display: flex; gap: 8px; padding-top: 4px; }
+  /* L'etichetta è alta 44 px per il dito, il pulsante disegnato è più piccolo. */
+  .risposte label { position: relative; display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+  .risposte input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  .risposte span { display: flex; align-items: center; justify-content: center; width: 58px; height: 32px; border: 1.5px solid var(--nero); border-radius: 16px; font-size: 14px; font-weight: 700; }
+  .risposte input:checked + span { background: var(--nero); color: var(--bianco); }
+  .risposte input:focus-visible + span { outline: 2px solid var(--nero); outline-offset: 2px; }
+  fieldset.manca legend::after { content: " (manca)"; font-weight: 400; text-decoration: underline; }
+
+  /* Pulsanti */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 24px; border: 1.5px solid var(--nero); border-radius: 20px; background: var(--nero); color: var(--bianco); font: 700 15px/20px var(--titoli); cursor: pointer; text-decoration: none; text-align: center; }
+  .nero .btn { background: var(--bianco); color: var(--nero); border-color: var(--bianco); }
+  .btn:focus-visible, .link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .link { background: none; border: 0; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 8px; }
+  .azione { text-align: center; padding: 24px 0 40px; }
+  .errore { margin-bottom: 12px; font-weight: 700; }
+
+  /* Risultato */
+  .voto-box { padding: 16px 0 32px; text-align: center; }
+  .voto { font: 700 80px/1.1 var(--titoli); }
+  .voto small { font-size: 24px; }
+  .voto-box h1 { font-size: 20px; line-height: 27px; margin-top: 4px; }
+  .blocco { padding-top: 28px; }
+  ol { list-style-position: inside; margin-top: 8px; }
+  li { padding: 12px 0; border-bottom: 1px solid var(--nero); }
+  li b { font-family: var(--titoli); }
+  li p { font-size: 15px; line-height: 22px; }
+  .invito { margin-top: 32px; padding: 32px 0; text-align: center; }
+  .invito p { margin: 8px 0 16px; }
+  .esito { font-weight: 700; }
+  textarea { width: 100%; min-height: 140px; margin-top: 12px; padding: 12px; font: 14px/20px var(--testi); color: var(--nero); background: var(--bianco); border: 0; border-radius: 12px; }
+  .fine { text-align: center; padding: 16px 0 32px; }
+</style>
+</head>
+<body>
+
+<noscript><p class="colonna">Per calcolare il voto serve JavaScript. Apri il link nel browser del telefono.</p></noscript>
+
+<main id="app"></main>
+
+<script>
+"use strict";
+
+// Nome Instagram dello studio, senza @. Se resta vuoto, il pulsante copia solo il risultato.
+const INSTAGRAM = "";
+
+// q = domanda, a = come controllare, f = cosa fare se la risposta è No.
+// Ogni Sì vale un punto.
+const DOMANDE = [
+  { area: "Stile", q: "Logo e colori sono gli stessi dei tuoi social o della tua insegna?", a: "Metti il sito accanto al tuo profilo Instagram.", f: "Porta sul sito il logo e i colori che usi già altrove." },
+  { area: "Foto", q: "Le foto sono tue e nitide?", a: "No se arrivano da internet, sono sgranate o schiacciate.", f: "Usa foto vere dei tuoi prodotti, locali o lavori, fatte con una buona luce." },
+  { area: "Prima schermata", q: "Senza scorrere si capisce cosa offri?", a: "Falla vedere 5 secondi a chi non ti conosce.", f: "Scrivi in alto, in poche parole, cosa fai e dove." },
+  { area: "Prima schermata", q: "Senza scorrere si vede un solo pulsante principale?", a: "Per esempio: Compra, Prenota o Chiama.", f: "Scegli l'azione più importante e metti in evidenza solo quella." },
+  { area: "Ordine", q: "Scorrendo, ogni schermata parla di una cosa sola?", a: "No se trovi riquadri e messaggi ammassati.", f: "Dividi i blocchi affollati: un argomento per volta." },
+  { area: "Movimento", q: "Si legge subito, senza attese o cose che partono da sole?", a: "Intro, popup, audio o immagini che cambiano in fretta. I cookie non contano.", f: "Togli intro, popup e tutto ciò che parte da solo." },
+  { area: "Prezzi", q: "Trovi quanto costa, anche solo «a partire da»?", a: "Se vendi online, controlla anche spedizione e resi.", f: "Scrivi i prezzi in modo chiaro, con spedizione e resi se vendi online." },
+  { area: "Contatto o acquisto", q: "Bastano pochi tocchi per comprare, prenotare o scriverti?", a: "Prova partendo dalla home, senza pagare.", f: "Accorcia il percorso e rendi cliccabili telefono, chat o carrello." },
+  { area: "Velocità", q: "Senza Wi-Fi il sito si apre in meno di 3 secondi?", a: "Usa la rete mobile e conta.", f: "Alleggerisci foto e video." },
+  { area: "Comodità", q: "Sul telefono leggi e tocchi tutto senza difficoltà?", a: "No se devi ingrandire, sbagli pulsante o qualcosa è sovrapposto.", f: "Ingrandisci i testi, distanzia i pulsanti e correggi le parti che escono dallo schermo." }
+];
+
+const CHIAVE = "dualfox-checklist-v2";
+const VUOTO = () => ({ schermo: "copertina", risposte: {} });
+let stato = VUOTO();
+try {
+  const salvato = JSON.parse(localStorage.getItem(CHIAVE));
+  if (salvato && salvato.risposte) stato = salvato;
+} catch (e) { /* memoria non disponibile: si continua senza salvare */ }
+
+const app = document.getElementById("app");
+const risposte = () => Object.keys(stato.risposte).length;
+
+function salva() {
+  try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) { /* vedi sopra */ }
+}
+
+function vai(schermo) {
+  stato.schermo = schermo;
+  salva();
+  disegna();
+  window.scrollTo(0, 0);
+  const titolo = app.querySelector("h1, h2");
+  if (titolo) { titolo.tabIndex = -1; titolo.focus({ preventScroll: true }); }
+}
+
+function testata(destra) {
+  return `<header class="nero"><div class="colonna testata">
+    <img class="logo-o" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDMyMCIgd2lkdGg9IjEwMjQiIGhlaWdodD0iMzIwIiBmaWxsPSIjZmZmZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgo8cGF0aCBpZD0iVm9scGUiIGQ9Ik0gMTgwLjA2IDk2LjUyIEwgMTgwLjA2IDI0OS4yNCBMIDE5Mi45NCAyNDkuMjQgTCAxOTIuOTQgMjIxLjY0IEMgMTkyLjk0IDE4OS45IDIxMi4yNiAxNjUuMDYgMjQwLjc4IDE2NS4wNiBDIDI2NC4yNCAxNjUuMDYgMjgxLjI2IDE4Ni42OCAyODcuMjQgMjAzLjcgQyAyOTAuOTIgMjE1LjY2IDI4Mi4xOCAyMjMuMDIgMjY2LjA4IDIyNi4yNCBDIDIyMi44NCAyMzQuNTIgMjAzLjA2IDI0NC42NCAxODUuNTggMjc2Ljg0IEMgMTgzLjI4IDI4MS40NCAxNzcuMyAyODEuNDQgMTc0LjU0IDI3Ny4zIEMgMTUyLjQ2IDI0Ni4wMiAxMjUuMzIgMjM0LjA2IDkxLjI4IDIyOS40NiBDIDY3LjM2IDIyNi4yNCA1OC4xNiAyMTcuMDQgNjMuMjIgMTk1Ljg4IEMgNjYuNDQgMTgwLjI0IDc3Ljk0IDE2MC45MiA3Ny45NCAxNTQuOTQgQyA2OS4yIDExOC4xNCA3MC41OCA2Ny41NCA3OS43OCA0NSBDIDgzIDM3LjE4IDg4Ljk4IDM3LjY0IDk4LjE4IDQzLjE2IEMgMTE3LjUgNTYuMDQgMTM1LjQ0IDgxLjggMTUwLjE2IDk5LjI4IEMgMTU5LjM2IDk3LjQ0IDE2OS4wMiA5Ni41MiAxODAuMDYgOTYuNTIgWiBNIDg2LjY4IDE0Mi4wNiBDIDc4LjQgMTE5LjUyIDgxLjE2IDgxLjM0IDkwLjgyIDU2LjA0IEMgMTA3Ljg0IDcwLjMgMTIxLjY0IDg5LjYyIDEzMC44NCAxMDYuNjQgQyAxMTAuNiAxMTYuNzYgOTYuOCAxMzAuMSA4Ni42OCAxNDIuMDYgWiBNIDcwLjEyIDIwNi40NiBDIDc2LjU2IDE4Ni4yMiA5Ny43MiAxNjQuNiAxMjEuNjQgMTY0LjYgQyAxNDcuODYgMTY0LjYgMTY2LjI2IDE4NC44NCAxNjYuMjYgMjE0Ljc0IEMgMTY2LjI2IDIyNi4yNCAxNjQuNDIgMjM5LjEyIDE2Mi41OCAyNDkuMjQgQyAxMzcuNzQgMjIwLjcyIDEwMi4zMiAxOTkuMSA3MC4xMiAyMDYuNDYgWiBNIDExNC43NCAxODUuMyBDIDEzNi4zNiAxODMuNDYgMTUzLjM4IDE5Mi42NiAxNTUuNjggMjA5LjIyIEMgMTQzLjcyIDIwMC40OCAxMzMuMTQgMjE4Ljg4IDExNC43NCAxODUuMyBaIE0gMjAzLjk4IDIxMS4wNiBDIDIwOS45NiAxOTIuMiAyMjkuMjggMTgzLjkyIDI0Ny42OCAxODQuMzggQyAyMjguMzYgMjE5LjggMjE3LjMyIDIwMC40OCAyMDMuOTggMjExLjA2IFogTSAxNzIuMjQgMjU0Ljc2IEwgMTg3Ljg4IDI1NC43NiBDIDE5MS4xIDI1NC43NiAxOTIuMDIgMjU2LjYgMTkwLjE4IDI1OS4zNiBMIDE4Mi4zNiAyNzEuNzggQyAxODAuOTggMjczLjYyIDE3OS4xNCAyNzMuNjIgMTc3Ljc2IDI3MS43OCBMIDE2OS45NCAyNTkuMzYgQyAxNjguMSAyNTYuNiAxNjkuNDggMjU0Ljc2IDE3Mi4yNCAyNTQuNzYgWiBNIDIzMC4yIDEwNS43MiBDIDIzOC45NCA5MS40NiAyNTQuNTggNzIuNiAyNjUuNjIgNjEuNTYgQyAyNzEuMTQgNTYuMDQgMjc1LjI4IDU5LjI2IDI3NS43NCA2Ni4xNiBDIDI3OC41IDkzLjc2IDI3Ni42NiAxMjEuMzYgMjcyLjk4IDEzOS4zIEMgMjcyLjUyIDE0MS42IDI3MS4xNCAxNDEuMTQgMjY5Ljc2IDEzOS4zIEMgMjU5LjY0IDEyNi40MiAyNDYuMyAxMTUuMzggMjMwLjIgMTA1LjcyIFoiLz4KPHBhdGggaWQ9IkR1YWxmb3giIGQ9Ik0gMzM4IDkwIEMgMzM4IDgyIDM0MyA3OCAzNTAgNzggTCAzNzcgNzggQyA0MzYgNzggNDM2IDE2OCAzNzcgMTY4IEwgMzUwIDE2OCBDIDM0MyAxNjggMzM4IDE2NCAzMzggMTU3IFogTSAzNTggOTYgTCAzNzYgOTYgQyA0MDkgOTYgNDA5IDE1MCAzNzYgMTUwIEwgMzU4IDE1MCBaIE0gNDM2IDg4IEMgNDM2IDc0IDQ1NiA3NCA0NTYgODggTCA0NTYgMTMwIEMgNDU2IDE1OSA0OTMgMTU5IDQ5MyAxMzAgTCA0OTMgODggQyA0OTMgNzQgNTE0IDc0IDUxNCA4OCBMIDUxNCAxMzAgQyA1MTQgMTgzIDQzNiAxODMgNDM2IDEzMCBaIE0gNTI1IDE1NCBMIDU1NiA4NSBDIDU2MSA3MyA1NzggNzMgNTgzIDg1IEwgNjE0IDE1NCBDIDYyMCAxNjggNjAxIDE3NCA1OTYgMTYzIEwgNTg5IDE0OCBMIDU0OSAxNDggTCA1NDMgMTYzIEMgNTM3IDE3NSA1MTkgMTY3IDUyNSAxNTQgWiBNIDU1NyAxMzEgTCA1NjkgMTAyIEwgNTgyIDEzMSBaIE0gNjI4IDg4IEMgNjI4IDc0IDY0OSA3NCA2NDkgODggTCA2NDkgMTUwIEwgNjgzIDE1MCBDIDY5NiAxNTAgNjk2IDE2OCA2ODMgMTY4IEwgNjM5IDE2OCBDIDYzMiAxNjggNjI4IDE2NCA2MjggMTU3IFogTSA3MDYgODkgQyA3MDYgODIgNzEwIDc4IDcxNyA3OCBMIDc2MyA3OCBDIDc3NiA3OCA3NzYgOTYgNzYzIDk2IEwgNzI2IDk2IEwgNzI2IDExNiBMIDc1OCAxMTYgQyA3NzEgMTE2IDc3MSAxMzQgNzU4IDEzNCBMIDcyNiAxMzQgTCA3MjYgMTU5IEMgNzI2IDE3MiA3MDYgMTcyIDcwNiAxNTkgWiBNIDg3NS41IDEyMyBDIDg3NS41IDE0OC43MzY1IDg1NC4yMzM1IDE2OS42IDgyOCAxNjkuNiBDIDgwMS43NjY1IDE2OS42IDc4MC41IDE0OC43MzY1IDc4MC41IDEyMyBDIDc4MC41IDk3LjI2MzUgODAxLjc2NjUgNzYuNCA4MjggNzYuNCBDIDg1NC4yMzM1IDc2LjQgODc1LjUgOTcuMjYzNSA4NzUuNSAxMjMgWiBNIDg1NC41IDEyMyBDIDg1NC41IDEzOC40NjQgODQyLjYzNTYgMTUxIDgyOCAxNTEgQyA4MTMuMzY0NCAxNTEgODAxLjUgMTM4LjQ2NCA4MDEuNSAxMjMgQyA4MDEuNSAxMDcuNTM2IDgxMy4zNjQ0IDk1IDgyOCA5NSBDIDg0Mi42MzU2IDk1IDg1NC41IDEwNy41MzYgODU0LjUgMTIzIFogTSA4ODYgMTUzIEwgOTEyIDEyMiBMIDg4OCA5MyBDIDg3OSA4MiA4OTQgNzAgOTA0IDgxIEwgOTI1IDEwNyBMIDk0NiA4MSBDIDk1NSA3MSA5NzAgODIgOTYxIDkzIEwgOTM3IDEyMiBMIDk2MyAxNTMgQyA5NzIgMTY0IDk1NiAxNzYgOTQ3IDE2NSBMIDkyNCAxMzcgTCA5MDIgMTY1IEMgODkyIDE3NiA4NzcgMTY0IDg4NiAxNTMgWiIvPgo8cGF0aCBpZD0iU3R1ZGlvIiBkPSJNIDQ3MyAyMDYgQyA0NjMgMTk3IDQ0NyAyMDAgNDQ3IDIxMiBDIDQ0NyAyMjYgNDY5IDIyMSA0NjkgMjMxIEMgNDY5IDIzOSA0NTcgMjQxIDQ0OCAyMzMgQyA0NDUgMjMxIDQ0MyAyMzUgNDQ1IDIzNyBDIDQ1NiAyNDcgNDc0IDI0MyA0NzQgMjMxIEMgNDc0IDIxNyA0NTIgMjIxIDQ1MiAyMTIgQyA0NTIgMjA0IDQ2MyAyMDQgNDcwIDIxMCBDIDQ3MyAyMTIgNDc1IDIwOCA0NzMgMjA2IFogTSA1MjAgMjAyIEwgNTQ4IDIwMiBDIDU1MSAyMDIgNTUxIDIwNi41IDU0OCAyMDYuNSBMIDUzNi41IDIwNi41IEwgNTM2LjUgMjQwIEMgNTM2LjUgMjQzIDUzMS41IDI0MyA1MzEuNSAyNDAgTCA1MzEuNSAyMDYuNSBMIDUyMCAyMDYuNSBDIDUxNyAyMDYuNSA1MTcgMjAyIDUyMCAyMDIgWiBNIDU5NiAyMDQgQyA1OTYgMjAxIDYwMSAyMDEgNjAxIDIwNCBMIDYwMSAyMjYgQyA2MDEgMjQyIDYyNCAyNDIgNjI0IDIyNiBMIDYyNCAyMDQgQyA2MjQgMjAxIDYyOSAyMDEgNjI5IDIwNCBMIDYyOSAyMjYgQyA2MjkgMjQ4IDU5NiAyNDggNTk2IDIyNiBaIE0gNjgwIDIwNSBDIDY4MCAyMDMgNjgxIDIwMiA2ODMgMjAyIEwgNjk0IDIwMiBDIDcyMSAyMDIgNzIxIDI0MiA2OTQgMjQyIEwgNjgzIDI0MiBDIDY4MSAyNDIgNjgwIDI0MSA2ODAgMjM5IFogTSA2ODUgMjA2LjUgTCA2OTQgMjA2LjUgQyA3MTQgMjA2LjUgNzE0IDIzNy41IDY5NCAyMzcuNSBMIDY4NSAyMzcuNSBaIE0gNzYzIDIwNCBDIDc2MyAyMDEgNzY4IDIwMSA3NjggMjA0IEwgNzY4IDI0MCBDIDc2OCAyNDMgNzYzIDI0MyA3NjMgMjQwIFogTSA4NTYuNSAyMjIgQyA4NTYuNSAyMzMuMzc3MSA4NDcuMzIxOCAyNDIuNiA4MzYgMjQyLjYgQyA4MjQuNjc4MiAyNDIuNiA4MTUuNSAyMzMuMzc3MSA4MTUuNSAyMjIgQyA4MTUuNSAyMTAuNjIyOSA4MjQuNjc4MiAyMDEuNCA4MzYgMjAxLjQgQyA4NDcuMzIxOCAyMDEuNCA4NTYuNSAyMTAuNjIyOSA4NTYuNSAyMjIgWiBNIDg1MS42IDIyMiBDIDg1MS42IDIzMC44OTE4IDg0NC42MTU2IDIzOC4xIDgzNiAyMzguMSBDIDgyNy4zODQ0IDIzOC4xIDgyMC40IDIzMC44OTE4IDgyMC40IDIyMiBDIDgyMC40IDIxMy4xMDgyIDgyNy4zODQ0IDIwNS45IDgzNiAyMDUuOSBDIDg0NC42MTU2IDIwNS45IDg1MS42IDIxMy4xMDgyIDg1MS42IDIyMiBaIi8+Cjwvc3ZnPg==" alt="Dualfox Studio" width="1024" height="320">
+    <span class="passo">${destra}</span></div></header>`;
+}
+
+function copertina() {
+  const iniziato = risposte() > 0;
+  return `<section class="nero schermo-pieno"><div class="colonna">
+    <img class="logo-v" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI3OCAxNjQgNzAwIDg0NiIgd2lkdGg9IjcwMCIgaGVpZ2h0PSI4NDYiIGZpbGw9IiNmZmZmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CjxwYXRoIGlkPSJWb2xwZSIgZD0iTSA2MjcgMzM4IEwgNjI3IDY3MCBMIDY1NSA2NzAgTCA2NTUgNjEwIEMgNjU1IDU0MSA2OTcgNDg3IDc1OSA0ODcgQyA4MTAgNDg3IDg0NyA1MzQgODYwIDU3MSBDIDg2OCA1OTcgODQ5IDYxMyA4MTQgNjIwIEMgNzIwIDYzOCA2NzcgNjYwIDYzOSA3MzAgQyA2MzQgNzQwIDYyMSA3NDAgNjE1IDczMSBDIDU2NyA2NjMgNTA4IDYzNyA0MzQgNjI3IEMgMzgyIDYyMCAzNjIgNjAwIDM3MyA1NTQgQyAzODAgNTIwIDQwNSA0NzggNDA1IDQ2NSBDIDM4NiAzODUgMzg5IDI3NSA0MDkgMjI2IEMgNDE2IDIwOSA0MjkgMjEwIDQ0OSAyMjIgQyA0OTEgMjUwIDUzMCAzMDYgNTYyIDM0NCBDIDU4MiAzNDAgNjAzIDMzOCA2MjcgMzM4IFogTSA0MjQgNDM3IEMgNDA2IDM4OCA0MTIgMzA1IDQzMyAyNTAgQyA0NzAgMjgxIDUwMCAzMjMgNTIwIDM2MCBDIDQ3NiAzODIgNDQ2IDQxMSA0MjQgNDM3IFogTSAzODggNTc3IEMgNDAyIDUzMyA0NDggNDg2IDUwMCA0ODYgQyA1NTcgNDg2IDU5NyA1MzAgNTk3IDU5NSBDIDU5NyA2MjAgNTkzIDY0OCA1ODkgNjcwIEMgNTM1IDYwOCA0NTggNTYxIDM4OCA1NzcgWiBNIDQ4NSA1MzEgQyA1MzIgNTI3IDU2OSA1NDcgNTc0IDU4MyBDIDU0OCA1NjQgNTI1IDYwNCA0ODUgNTMxIFogTSA2NzkgNTg3IEMgNjkyIDU0NiA3MzQgNTI4IDc3NCA1MjkgQyA3MzIgNjA2IDcwOCA1NjQgNjc5IDU4NyBaIE0gNjEwIDY4MiBMIDY0NCA2ODIgQyA2NTEgNjgyIDY1MyA2ODYgNjQ5IDY5MiBMIDYzMiA3MTkgQyA2MjkgNzIzIDYyNSA3MjMgNjIyIDcxOSBMIDYwNSA2OTIgQyA2MDEgNjg2IDYwNCA2ODIgNjEwIDY4MiBaIE0gNzM2IDM1OCBDIDc1NSAzMjcgNzg5IDI4NiA4MTMgMjYyIEMgODI1IDI1MCA4MzQgMjU3IDgzNSAyNzIgQyA4NDEgMzMyIDgzNyAzOTIgODI5IDQzMSBDIDgyOCA0MzYgODI1IDQzNSA4MjIgNDMxIEMgODAwIDQwMyA3NzEgMzc5IDczNiAzNTggWiIvPgo8cGF0aCBpZD0iRHVhbGZveCIgZD0iTSAzMTYgODA5IEMgMzE2IDgwMSAzMjEgNzk3IDMyOCA3OTcgTCAzNTUgNzk3IEMgNDE0IDc5NyA0MTQgODg3IDM1NSA4ODcgTCAzMjggODg3IEMgMzIxIDg4NyAzMTYgODgzIDMxNiA4NzYgWiBNIDMzNiA4MTUgTCAzNTQgODE1IEMgMzg3IDgxNSAzODcgODY5IDM1NCA4NjkgTCAzMzYgODY5IFogTSA0MTQgODA3IEMgNDE0IDc5MyA0MzQgNzkzIDQzNCA4MDcgTCA0MzQgODQ5IEMgNDM0IDg3OCA0NzEgODc4IDQ3MSA4NDkgTCA0NzEgODA3IEMgNDcxIDc5MyA0OTIgNzkzIDQ5MiA4MDcgTCA0OTIgODQ5IEMgNDkyIDkwMiA0MTQgOTAyIDQxNCA4NDkgWiBNIDUwMyA4NzMgTCA1MzQgODA0IEMgNTM5IDc5MiA1NTYgNzkyIDU2MSA4MDQgTCA1OTIgODczIEMgNTk4IDg4NyA1NzkgODkzIDU3NCA4ODIgTCA1NjcgODY3IEwgNTI3IDg2NyBMIDUyMSA4ODIgQyA1MTUgODk0IDQ5NyA4ODYgNTAzIDg3MyBaIE0gNTM1IDg1MCBMIDU0NyA4MjEgTCA1NjAgODUwIFogTSA2MDYgODA3IEMgNjA2IDc5MyA2MjcgNzkzIDYyNyA4MDcgTCA2MjcgODY5IEwgNjYxIDg2OSBDIDY3NCA4NjkgNjc0IDg4NyA2NjEgODg3IEwgNjE3IDg4NyBDIDYxMCA4ODcgNjA2IDg4MyA2MDYgODc2IFogTSA2ODQgODA4IEMgNjg0IDgwMSA2ODggNzk3IDY5NSA3OTcgTCA3NDEgNzk3IEMgNzU0IDc5NyA3NTQgODE1IDc0MSA4MTUgTCA3MDQgODE1IEwgNzA0IDgzNSBMIDczNiA4MzUgQyA3NDkgODM1IDc0OSA4NTMgNzM2IDg1MyBMIDcwNCA4NTMgTCA3MDQgODc4IEMgNzA0IDg5MSA2ODQgODkxIDY4NCA4NzggWiBNIDg1My41IDg0MiBDIDg1My41IDg2Ny43MzY0ODEgODMyLjIzMzUzNzUgODg4LjYgODA2IDg4OC42IEMgNzc5Ljc2NjQ2MjUgODg4LjYgNzU4LjUgODY3LjczNjQ4MSA3NTguNSA4NDIgQyA3NTguNSA4MTYuMjYzNTE5IDc3OS43NjY0NjI1IDc5NS40IDgwNiA3OTUuNCBDIDgzMi4yMzM1Mzc1IDc5NS40IDg1My41IDgxNi4yNjM1MTkgODUzLjUgODQyIFogTSA4MzIuNSA4NDIgQyA4MzIuNSA4NTcuNDYzOTggODIwLjYzNTU1MjUgODcwIDgwNiA4NzAgQyA3OTEuMzY0NDQ3NSA4NzAgNzc5LjUgODU3LjQ2Mzk4IDc3OS41IDg0MiBDIDc3OS41IDgyNi41MzYwMiA3OTEuMzY0NDQ3NSA4MTQgODA2IDgxNCBDIDgyMC42MzU1NTI1IDgxNCA4MzIuNSA4MjYuNTM2MDIgODMyLjUgODQyIFogTSA4NjQgODcyIEwgODkwIDg0MSBMIDg2NiA4MTIgQyA4NTcgODAxIDg3MiA3ODkgODgyIDgwMCBMIDkwMyA4MjYgTCA5MjQgODAwIEMgOTMzIDc5MCA5NDggODAxIDkzOSA4MTIgTCA5MTUgODQxIEwgOTQxIDg3MiBDIDk1MCA4ODMgOTM0IDg5NSA5MjUgODg0IEwgOTAyIDg1NiBMIDg4MCA4ODQgQyA4NzAgODk1IDg1NSA4ODMgODY0IDg3MiBaIi8+CjxwYXRoIGlkPSJTdHVkaW8iIGQ9Ik0gNDUxIDkyNSBDIDQ0MSA5MTYgNDI1IDkxOSA0MjUgOTMxIEMgNDI1IDk0NSA0NDcgOTQwIDQ0NyA5NTAgQyA0NDcgOTU4IDQzNSA5NjAgNDI2IDk1MiBDIDQyMyA5NTAgNDIxIDk1NCA0MjMgOTU2IEMgNDM0IDk2NiA0NTIgOTYyIDQ1MiA5NTAgQyA0NTIgOTM2IDQzMCA5NDAgNDMwIDkzMSBDIDQzMCA5MjMgNDQxIDkyMyA0NDggOTI5IEMgNDUxIDkzMSA0NTMgOTI3IDQ1MSA5MjUgWiBNIDQ5OCA5MjEgTCA1MjYgOTIxIEMgNTI5IDkyMSA1MjkgOTI1LjUgNTI2IDkyNS41IEwgNTE0LjUgOTI1LjUgTCA1MTQuNSA5NTkgQyA1MTQuNSA5NjIgNTA5LjUgOTYyIDUwOS41IDk1OSBMIDUwOS41IDkyNS41IEwgNDk4IDkyNS41IEMgNDk1IDkyNS41IDQ5NSA5MjEgNDk4IDkyMSBaIE0gNTc0IDkyMyBDIDU3NCA5MjAgNTc5IDkyMCA1NzkgOTIzIEwgNTc5IDk0NSBDIDU3OSA5NjEgNjAyIDk2MSA2MDIgOTQ1IEwgNjAyIDkyMyBDIDYwMiA5MjAgNjA3IDkyMCA2MDcgOTIzIEwgNjA3IDk0NSBDIDYwNyA5NjcgNTc0IDk2NyA1NzQgOTQ1IFogTSA2NTggOTI0IEMgNjU4IDkyMiA2NTkgOTIxIDY2MSA5MjEgTCA2NzIgOTIxIEMgNjk5IDkyMSA2OTkgOTYxIDY3MiA5NjEgTCA2NjEgOTYxIEMgNjU5IDk2MSA2NTggOTYwIDY1OCA5NTggWiBNIDY2MyA5MjUuNSBMIDY3MiA5MjUuNSBDIDY5MiA5MjUuNSA2OTIgOTU2LjUgNjcyIDk1Ni41IEwgNjYzIDk1Ni41IFogTSA3NDEgOTIzIEMgNzQxIDkyMCA3NDYgOTIwIDc0NiA5MjMgTCA3NDYgOTU5IEMgNzQ2IDk2MiA3NDEgOTYyIDc0MSA5NTkgWiBNIDgzNC41IDk0MSBDIDgzNC41IDk1Mi4zNzcwNzEgODI1LjMyMTg0MjUgOTYxLjYgODE0IDk2MS42IEMgODAyLjY3ODE1NzUgOTYxLjYgNzkzLjUgOTUyLjM3NzA3MSA3OTMuNSA5NDEgQyA3OTMuNSA5MjkuNjIyOTI5IDgwMi42NzgxNTc1IDkyMC40IDgxNCA5MjAuNCBDIDgyNS4zMjE4NDI1IDkyMC40IDgzNC41IDkyOS42MjI5MjkgODM0LjUgOTQxIFogTSA4MjkuNiA5NDEgQyA4MjkuNiA5NDkuODkxNzg4NSA4MjIuNjE1NjQ2IDk1Ny4xIDgxNCA5NTcuMSBDIDgwNS4zODQzNTQgOTU3LjEgNzk4LjQgOTQ5Ljg5MTc4ODUgNzk4LjQgOTQxIEMgNzk4LjQgOTMyLjEwODIxMTUgODA1LjM4NDM1NCA5MjQuOSA4MTQgOTI0LjkgQyA4MjIuNjE1NjQ2IDkyNC45IDgyOS42IDkzMi4xMDgyMTE1IDgyOS42IDk0MSBaIi8+Cjwvc3ZnPg==" alt="Dualfox Studio" width="700" height="846">
+    <h1>Che voto ha il tuo sito?</h1>
+    <p>10 domande, sì o no. Circa 2 minuti.</p>
+    <button class="btn" data-azione="inizia">${iniziato ? "Continua" : "Inizia"}</button>
+    <p class="nota">Le risposte restano sul tuo dispositivo.</p>
+  </div></section>`;
+}
+
+function domande() {
+  const blocchi = DOMANDE.map((d, i) => {
+    const opzione = (valore, testo) => `<label>
+      <input type="radio" name="d${i}" value="${valore}" ${stato.risposte["d" + i] === valore ? "checked" : ""}><span>${testo}</span></label>`;
+    return `<fieldset><legend>${i + 1}. ${d.q}</legend>
+      <p class="aiuto">${d.a}</p>
+      <div class="risposte">${opzione("si", "Sì")}${opzione("no", "No")}</div>
+    </fieldset>`;
+  }).join("");
+  return `${testata(`<span id="conta">${risposte()}</span> di ${DOMANDE.length}`)}
+    <div class="colonna">
+      <div class="guida"><h2>Guarda il tuo sito dal telefono</h2><p>Se non sai rispondere, scegli No.</p></div>
+      ${blocchi}
+      <div class="azione">
+        <p class="errore" role="alert" hidden></p>
+        <button class="btn" data-azione="voto">Vedi il voto</button>
+      </div>
+    </div>`;
+}
+
+function calcola() {
+  const falliti = DOMANDE.filter((_, i) => stato.risposte["d" + i] !== "si");
+  const voto = Math.max(1, DOMANDE.length - falliti.length);
+  return { voto, falliti };
+}
+
+function giudizio(falliti, voto) {
+  if (!falliti.length) return "Tutto a posto";
+  if (voto >= 8) return "Buono, manca poco";
+  if (voto >= 6) return "Discreto, si può migliorare";
+  return "Da sistemare in più punti";
+}
+
+function testoRisultato() {
+  const { voto, falliti } = calcola();
+  const righe = [`Il mio sito: ${voto}/10`];
+  if (falliti.length) righe.push("Da sistemare:", ...falliti.map(d => `• ${d.area}: ${d.q} No`));
+  return righe.join("\n");
+}
+
+function risultato() {
+  const { voto, falliti } = calcola();
+  const elenco = falliti.map(d => `<li><b>${d.area}</b><p>${d.f}</p></li>`).join("");
+  return `${testata("Risultato")}
+    <section class="nero voto-box"><div class="colonna">
+      <p class="voto">${voto}<small>/10</small></p>
+      <h1>${giudizio(falliti, voto)}</h1>
+    </div></section>
+    <div class="colonna">
+      ${falliti.length ? `<div class="blocco"><h2>Cosa sistemare</h2><ol>${elenco}</ol></div>` : ""}
+      <div class="blocco"><p><b>Ultima prova:</b> fai usare il sito a una persona che non lo conosce e guarda dove si ferma.</p></div>
+    </div>
+    <section class="nero invito"><div class="colonna">
+      <h2>Vuoi una mano?</h2>
+      <p>Copia il risultato e mandacelo in DM.</p>
+      <button class="btn" data-azione="copia">Copia il risultato</button>
+      <div id="esito" role="status"></div>
+    </div></section>
+    <div class="colonna fine">
+      <button class="link" data-azione="inizia">Cambia le risposte</button>
+      <button class="link" data-azione="azzera">Ricomincia</button>
+    </div>`;
+}
+
+function disegna() {
+  const schermi = { copertina, domande, risultato };
+  app.innerHTML = (schermi[stato.schermo] || copertina)();
+}
+
+function copiaVecchioModo(testo) {
+  const t = document.createElement("textarea");
+  t.value = testo;
+  t.setAttribute("readonly", "");
+  t.style.position = "fixed";
+  t.style.opacity = "0";
+  document.body.appendChild(t);
+  t.select();
+  t.setSelectionRange(0, testo.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  t.remove();
+  return ok;
+}
+
+async function copia() {
+  const testo = testoRisultato();
+  let ok = false;
+  try { await navigator.clipboard.writeText(testo); ok = true; }
+  catch (e) { ok = copiaVecchioModo(testo); }
+  const esito = document.getElementById("esito");
+  if (ok) {
+    esito.innerHTML = `<p class="esito">Copiato. Ora incollalo in chat.</p>` +
+      (INSTAGRAM ? `<p><a class="btn" href="https://ig.me/m/${encodeURIComponent(INSTAGRAM)}" target="_blank" rel="noopener">Apri la chat</a></p>` : "");
+  } else {
+    esito.innerHTML = `<p class="esito">Tieni premuto sul testo per copiarlo.</p><textarea readonly aria-label="Risultato da copiare"></textarea>`;
+    esito.querySelector("textarea").value = testo;
+  }
+}
+
+app.addEventListener("change", e => {
+  if (e.target.type !== "radio") return;
+  stato.risposte[e.target.name] = e.target.value;
+  salva();
+  e.target.closest("fieldset").classList.remove("manca");
+  document.getElementById("conta").textContent = risposte();
+  if (!app.querySelector("fieldset.manca")) app.querySelector(".errore").hidden = true;
+});
+
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-azione]");
+  if (!b) return;
+  const azione = b.dataset.azione;
+  if (azione === "inizia") vai("domande");
+  if (azione === "voto") {
+    const mancanti = [...app.querySelectorAll("fieldset")].filter(f => !f.querySelector("input:checked"));
+    if (!mancanti.length) return vai("risultato");
+    mancanti.forEach(f => f.classList.add("manca"));
+    const errore = app.querySelector(".errore");
+    errore.textContent = mancanti.length === 1 ? "Manca 1 risposta." : `Mancano ${mancanti.length} risposte.`;
+    errore.hidden = false;
+    mancanti[0].scrollIntoView({ block: "start" });
+    mancanti[0].querySelector("input").focus({ preventScroll: true });
+  }
+  if (azione === "azzera") { stato = VUOTO(); vai("copertina"); }
+  if (azione === "copia") copia();
+});
+
+disegna();
+</script>
+</body>
+</html>
